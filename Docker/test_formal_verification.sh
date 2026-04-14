@@ -1,26 +1,33 @@
 #!/bin/bash
 set -e
 
-# Image name
-IMAGE_NAME="danchitnis/digital-tools"
-
-# Determine the directory where the script is located
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-# Path to examples (one level up from Docker directory)
 EXAMPLES_DIR="${SCRIPT_DIR}/../examples/and2bit"
-
-# Solvers to test (space-separated). Defaults to testing all installed solvers.
-# You can override, e.g.: SMT_SOLVERS="z3" or SMT_SOLVERS="bitwuzla cvc5".
 SMT_SOLVERS="${SMT_SOLVERS:-z3 bitwuzla cvc5}"
+EE_REGISTRY="${EE_REGISTRY:-local}"
+EE_TAG="${EE_TAG:-bookworm-2026q2}"
+IMAGE_NAME="${IMAGE_NAME:-${EE_REGISTRY}/eedigits-dev:${EE_TAG}}"
 
-echo "Running formal verification using Docker image: $IMAGE_NAME"
-
-run_formal_for_solver() {
+run_formal_in_current_env() {
     local solver="$1"
-    echo "----------------------------------------"
-    echo "Testing SMT solver: $solver"
+    local sandbox
 
+    sandbox="$(mktemp -d)"
+    cp -r "$EXAMPLES_DIR" "$sandbox/workspace"
+    (
+        cd "$sandbox/workspace/formal"
+        if [ "$solver" = "z3" ]; then z3 --version >/dev/null; fi
+        if [ "$solver" = "bitwuzla" ]; then bitwuzla --version >/dev/null; fi
+        if [ "$solver" = "cvc5" ]; then cvc5 --version >/dev/null; fi
+        sed -i -E "s/^(smtbmc)[[:space:]]+z3$/\\1 ${solver}/" *.sby
+        sby -f and2bit_prove.sby
+        sby -f and2bit_cover.sby
+    )
+    rm -rf "$sandbox"
+}
+
+run_formal_via_docker() {
+    local solver="$1"
     docker run --rm \
         -e SMT_SOLVER="$solver" \
         -v "$EXAMPLES_DIR":/workspace:ro \
@@ -34,6 +41,26 @@ run_formal_for_solver() {
             sed -i -E "s/^(smtbmc)[[:space:]]+z3$/\\1 ${SMT_SOLVER}/" *.sby; \
             sby -f and2bit_prove.sby; \
             sby -f and2bit_cover.sby'
+}
+
+if command -v docker >/dev/null 2>&1; then
+    echo "Running formal verification using Docker image: $IMAGE_NAME"
+    RUNNER_MODE="docker"
+else
+    echo "Running formal verification in current environment (docker CLI not available)"
+    RUNNER_MODE="direct"
+fi
+
+run_formal_for_solver() {
+    local solver="$1"
+    echo "----------------------------------------"
+    echo "Testing SMT solver: $solver"
+
+    if [ "$RUNNER_MODE" = "docker" ]; then
+        run_formal_via_docker "$solver"
+    else
+        run_formal_in_current_env "$solver"
+    fi
 }
 
 for solver in $SMT_SOLVERS; do

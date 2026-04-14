@@ -47,6 +47,28 @@ sby --version
 python3 --version
 ```
 
+## Shared container workflow
+
+This repo now defaults to `EE_REGISTRY=local` for shared container bases. That lets you build locally without GHCR access, provided the shared images already exist in your Docker daemon:
+
+```bash
+cd ../ee-containers
+./scripts/build-local.sh local bookworm-2026q2
+```
+
+Recommended local entrypoints run a preflight check first:
+
+```bash
+./scripts/check-shared-images.sh
+./Docker/build_docker.sh
+```
+
+To use published images instead, set:
+
+```bash
+export EE_REGISTRY=ghcr.io/<OWNER>
+```
+
 ---
 
 ## Repository Structure

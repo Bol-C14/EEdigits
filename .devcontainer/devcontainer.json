@@ -1,25 +1,26 @@
 {
-    "name": "Digital Tools",
-    "build": {
-        "dockerfile": "../Docker/Dockerfile",
-        "context": ".."
-    },
-    "remoteUser": "coder",
-    "customizations": {
-        "vscode": {
-            "settings": {
-                "terminal.integrated.shellIntegration.enabled": true,
-                "terminal.integrated.defaultProfile.linux": "bash",
-                "terminal.integrated.profiles.linux": {
-                    "bash": {
-                        "path": "/bin/bash"
-                    }
-                }
-            },
-            "extensions": [
-                "mshr-h.veriloghdl",
-                "CHIPSAlliance.verible"
-            ]
-        }
+  "name": "EEdigits (shared ee-containers base)",
+  "initializeCommand": "bash -lc 'cd \"${localWorkspaceFolder}\" && ./scripts/check-shared-images.sh'",
+  "dockerComposeFile": [
+    "../docker-compose.dev.yml"
+  ],
+  "service": "eedigits-dev-instance",
+  "remoteUser": "vscode",
+  "workspaceFolder": "/workspaces/EEdigits",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "mshr-h.veriloghdl",
+        "CHIPSAlliance.verible"
+      ]
     }
+  },
+  "containerEnv": {
+    "PYTHONUNBUFFERED": "1"
+  }
 }

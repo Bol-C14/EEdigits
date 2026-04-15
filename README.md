@@ -69,6 +69,8 @@ To use published images instead, set:
 export EE_REGISTRY=ghcr.io/<OWNER>
 ```
 
+The manual PNR smoke workflow is intended for a self-hosted Linux runner. That runner must already provide Docker, a mounted PDK at the host path passed as `pdk_root` (default `/opt/pdk`), and network access to pull `ghcr.io/efabless/openlane2:2.3.10`.
+
 ---
 
 ## Repository Structure

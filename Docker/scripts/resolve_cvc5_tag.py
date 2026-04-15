@@ -5,9 +5,6 @@ Behavior:
 - If env var CVC5_TAG is set and non-empty, prints it.
 - Otherwise, queries tags from the cvc5 upstream repo and prints the highest
   stable tag matching: cvc5-X.Y.Z
-
-This is kept as a standalone script so it can be unit-tested outside Docker and
-keeps the Dockerfile readable.
 """
 
 from __future__ import annotations
@@ -18,7 +15,6 @@ import re
 import subprocess
 import sys
 from typing import Iterable
-
 
 _STABLE_TAG_RE = re.compile(r"^cvc5-(\d+)\.(\d+)\.(\d+)$")
 
@@ -97,7 +93,7 @@ def main() -> int:
     try:
         print(_pick_highest_stable(tags))
         return 0
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 

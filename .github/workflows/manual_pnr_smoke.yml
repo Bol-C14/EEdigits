@@ -1,0 +1,40 @@
+name: Manual PNR smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      pdk_root:
+        description: "Absolute path inside runner where PDK is available"
+        required: true
+        default: "/opt/pdk"
+
+jobs:
+  pnr-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EE_REGISTRY: ghcr.io/${{ github.repository_owner }}
+      EE_TAG: ubuntu24.04-2026q2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build PNR image
+        run: |
+          docker build \
+            -f Docker/pnr.Dockerfile \
+            --target pnr-runner \
+            --build-arg EE_REGISTRY="${EE_REGISTRY}" \
+            --build-arg EE_TAG="${EE_TAG}" \
+            -t eedigits-pnr:${EE_TAG} .
+
+      - name: Run smoke (requires runner-mounted PDK)
+        run: |
+          docker run --rm \
+            -e EE_PDK_ROOT=/pdk \
+            -v "${{ inputs.pdk_root }}:/pdk" \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "${PWD}:/workspaces/EEdigits" \
+            -w /workspaces/EEdigits \
+            eedigits-pnr:${EE_TAG} \
+            bash -lc "openlane-smoke"

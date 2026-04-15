@@ -2,11 +2,11 @@ services:
   eedigits-dev-instance:
     build:
       context: .
-      dockerfile: Docker/Dockerfile
+      dockerfile: Docker/formal.Dockerfile
       target: devcontainer
       args:
         EE_REGISTRY: ${EE_REGISTRY:-local}
-        EE_TAG: ${EE_TAG:-bookworm-2026q2}
+        EE_TAG: ${EE_TAG:-ubuntu24.04-2026q2}
     working_dir: /workspaces/EEdigits
     stdin_open: true
     tty: true
@@ -18,21 +18,25 @@ services:
   eedigits-pnr-runner:
     build:
       context: .
-      dockerfile: Docker/Dockerfile
+      dockerfile: Docker/pnr.Dockerfile
       target: pnr-runner
       args:
         EE_REGISTRY: ${EE_REGISTRY:-local}
-        EE_TAG: ${EE_TAG:-bookworm-2026q2}
+        EE_TAG: ${EE_TAG:-ubuntu24.04-2026q2}
     working_dir: /workspaces/EEdigits
     stdin_open: true
     tty: true
     environment:
       EE_PDK_ROOT: /pdk
+      EE_HOST_WORKSPACE: ${PWD}
+      EE_HOST_PDK_ROOT: ${EE_PDK_ROOT:-$HOME/.volare}
     volumes:
       - .:/workspaces/EEdigits
+      - ${PWD}:${PWD}
       - eedigits_cache:/cache
       - eedigits_artifacts:/artifacts
       - ${EE_PDK_ROOT:-$HOME/.volare}:/pdk
+      - ${EE_PDK_ROOT:-$HOME/.volare}:${EE_PDK_ROOT:-$HOME/.volare}
       - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:

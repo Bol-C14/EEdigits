@@ -53,7 +53,7 @@ This repo now defaults to `EE_REGISTRY=local` for shared container bases. That l
 
 ```bash
 cd ../ee-containers
-./scripts/build-local.sh local bookworm-2026q2
+./scripts/build-local.sh local ubuntu24.04-2026q2
 ```
 
 Recommended local entrypoints run a preflight check first:

@@ -1,5 +1,5 @@
 {
-  "name": "EEdigits (shared ee-containers base)",
+  "name": "EEdigits (ubuntu thin-base)",
   "initializeCommand": "bash -lc 'cd \"${localWorkspaceFolder}\" && ./scripts/check-shared-images.sh'",
   "dockerComposeFile": [
     "../docker-compose.dev.yml"

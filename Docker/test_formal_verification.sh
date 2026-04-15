@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 EXAMPLES_DIR="${SCRIPT_DIR}/../examples/and2bit"
 SMT_SOLVERS="${SMT_SOLVERS:-z3 bitwuzla cvc5}"
 EE_REGISTRY="${EE_REGISTRY:-local}"
-EE_TAG="${EE_TAG:-bookworm-2026q2}"
+EE_TAG="${EE_TAG:-ubuntu24.04-2026q2}"
 IMAGE_NAME="${IMAGE_NAME:-${EE_REGISTRY}/eedigits-dev:${EE_TAG}}"
 
 run_formal_in_current_env() {

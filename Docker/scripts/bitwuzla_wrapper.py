@@ -9,11 +9,8 @@ def main() -> None:
 
     for arg in argv:
         if arg in ("--smt2", "-smt2"):
-            # Map legacy flag to modern Bitwuzla CLI.
             out.extend(["--lang", "smt2"])
         elif arg == "-i":
-            # Boolector-style interactive flag used by smtio.py; Bitwuzla reads from
-            # stdin by default, so ignore it.
             continue
         else:
             out.append(arg)

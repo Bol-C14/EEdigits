@@ -1,0 +1,39 @@
+name: CI (formal smoke)
+
+on:
+  pull_request:
+    paths:
+      - "Docker/**"
+      - "docker-compose.dev.yml"
+      - ".devcontainer/**"
+      - "examples/**"
+      - "src/**"
+      - ".github/workflows/ci_formal_smoke.yml"
+  workflow_dispatch:
+
+jobs:
+  formal-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EE_REGISTRY: ghcr.io/${{ github.repository_owner }}
+      EE_TAG: ubuntu24.04-2026q2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build formal image
+        run: |
+          docker build \
+            -f Docker/formal.Dockerfile \
+            --target ci-formal \
+            --build-arg EE_REGISTRY="${EE_REGISTRY}" \
+            --build-arg EE_TAG="${EE_TAG}" \
+            -t eedigits-formal-ci:${EE_TAG} .
+
+      - name: Run formal smoke
+        run: |
+          docker run --rm \
+            -v "${PWD}:/workspaces/EEdigits" \
+            -w /workspaces/EEdigits \
+            eedigits-formal-ci:${EE_TAG}

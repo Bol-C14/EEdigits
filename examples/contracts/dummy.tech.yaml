@@ -1,0 +1,9 @@
+schema_version: step0/v1
+pdk: gf180mcuD
+variant: research-demo
+liberty_files: []
+lef_files: []
+techlef_files: []
+openlane_config_files: []
+metadata:
+  note: Placeholder tech bundle for Step 0 only

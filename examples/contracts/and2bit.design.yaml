@@ -1,0 +1,14 @@
+schema_version: step0/v1
+design_id: and2bit
+top_module: and2bit
+rtl_files:
+  - examples/and2bit/and2bit.v
+harness_files:
+  - examples/and2bit/formal/and2bit_formal.sv
+testbench_files:
+  - examples/and2bit/tb_and2bit.v
+constraint_files: []
+include_dirs: []
+notes: Simplest example in the repo
+metadata:
+  owner: step0

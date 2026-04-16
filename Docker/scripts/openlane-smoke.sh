@@ -7,7 +7,7 @@ export EE_HOST_PDK_ROOT="${EE_HOST_PDK_ROOT:-}"
 
 if [[ -z "${EE_HOST_WORKSPACE}" ]]; then
   echo "EE_HOST_WORKSPACE is not set." >&2
-  echo "Run this script with host workspace injection from docker compose or a self-hosted CI workflow." >&2
+  echo "Run this script via docker compose so the host workspace path is injected." >&2
   exit 1
 fi
 

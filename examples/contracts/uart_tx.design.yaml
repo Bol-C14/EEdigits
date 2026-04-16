@@ -1,0 +1,14 @@
+schema_version: step0/v1
+design_id: uart_tx
+top_module: uart_tx
+rtl_files:
+  - examples/uart/uart_tx/uart_tx.v
+harness_files:
+  - examples/uart/uart_tx/formal/uart_tx_formal.sv
+testbench_files:
+  - examples/uart/uart_tx/tb_uart_tx.v
+constraint_files: []
+include_dirs: []
+notes: Uses the small standalone UART TX example
+metadata:
+  owner: step0

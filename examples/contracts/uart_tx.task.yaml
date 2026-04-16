@@ -1,0 +1,18 @@
+schema_version: step0/v1
+design_id: uart_tx
+description: Minimal UART TX formal-first task for Step 0 scaffolding
+top_module: uart_tx
+entry_stage: formal
+target_stage: formal
+clock_defs:
+  - name: clk
+    period_ns: 20.0
+pdk: null
+std_cell_library: null
+tags: [demo, formal]
+parameters:
+  k_depth: 20
+stage_overrides:
+  formal:
+    formal_mode: generate_sby
+    formal_top: uart_tx_formal

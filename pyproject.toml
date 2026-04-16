@@ -1,25 +1,36 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "eedigits"
-version = "0.1.0a0"
-description = "EEdigits unified digital design orchestration framework"
+version = "0.1.0"
+description = "Stage-based orchestration shell for digital design evidence"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
+authors = [{name = "OpenAI Step0 scaffold for EEdigits"}]
 dependencies = [
-  "jsonschema>=4,<5",
-  "pydantic>=2.7,<3",
-  "typer>=0.12,<1",
-  "PyYAML>=6,<7",
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "PyYAML>=6.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0"
 ]
 
 [project.scripts]
-eed = "eedigits.cli.app:main"
+eed = "eedigits.cli:app"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["eedigits*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"

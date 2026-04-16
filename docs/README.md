@@ -17,7 +17,7 @@ This `docs/` directory is the canonical home for project-level documentation.
 ## Key Entry Points
 
 - [`architecture/step0-overview.md`](architecture/step0-overview.md): Step 0 skeleton freeze plan and repository identity baseline.
-- [`../src/eedigits/schemas/exported/`](../src/eedigits/schemas/exported): exported JSON Schema files for the frozen Step 0 contracts.
+- [`reference/schema-contracts.md`](reference/schema-contracts.md): schema export command, canonical contract surfaces, and validation fixture location.
 - [`devlog/README.md`](devlog/README.md): how to record commit-level engineering notes.
 
 ## Placement Rules

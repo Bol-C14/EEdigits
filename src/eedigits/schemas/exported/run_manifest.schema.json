@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "RunStatus": {
+      "enum": [
+        "created",
+        "running",
+        "succeeded",
+        "failed",
+        "blocked"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "StageName": {
+      "enum": [
+        "formal",
+        "synth",
+        "sta_post_synth",
+        "pnr",
+        "sta_post_pnr",
+        "summary"
+      ],
+      "title": "StageName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "current_stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StageName"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "design_id": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Design Id",
+      "type": "string"
+    },
+    "repo_commit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repo Commit"
+    },
+    "run_id": {
+      "pattern": "^run_[0-9]{8}_[0-9]{6}_[a-z0-9_]+_[a-f0-9]{8}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "stage_order": {
+      "items": {
+        "$ref": "#/$defs/StageName"
+      },
+      "title": "Stage Order",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "task_id": {
+      "pattern": "^task_[a-z0-9_]+$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "toolchain": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Toolchain",
+      "type": "object"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "task_id",
+    "design_id",
+    "status",
+    "created_at",
+    "updated_at",
+    "stage_order"
+  ],
+  "title": "RunManifest",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "run_20260415_211530_uart_tx_6f21ab4e",
+  "stage_name": "formal",
+  "status": "succeeded",
+  "started_at": "2026-04-15T21:15:41Z",
+  "finished_at": "2026-04-15T21:16:12Z",
+  "output_artifacts": [
+    {
+      "artifact_id": "art_design_stats_001",
+      "artifact_type": "metrics_json",
+      "path": "runs/uart_tx/run_20260415_211530_uart_tx_6f21ab4e/stages/00_formal/parsed/design_stats.json"
+    },
+    {
+      "artifact_id": "art_sby_cfg_001",
+      "artifact_type": "sby_config",
+      "path": "runs/uart_tx/run_20260415_211530_uart_tx_6f21ab4e/stages/00_formal/artifacts/auto.sby"
+    }
+  ],
+  "metrics": {
+    "formal_status": "ready_to_run",
+    "solver_selected": "yices",
+    "chi_norm": 0.41
+  },
+  "failures": [],
+  "warnings": []
+}

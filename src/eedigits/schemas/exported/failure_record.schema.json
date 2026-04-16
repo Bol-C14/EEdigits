@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hint"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "raw_excerpt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Excerpt"
+    }
+  },
+  "required": [
+    "category",
+    "message"
+  ],
+  "title": "FailureRecord",
+  "type": "object"
+}

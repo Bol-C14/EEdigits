@@ -42,7 +42,8 @@ PR1 addresses repository identity and scaffolding only. PR2 follows by freezing 
 - All new long-lived Python code goes under `src/eedigits/`.
 - The official CLI entry point is `eed`.
 - PR1 only exposes `eed run` and `eed stage` command trees as placeholders.
-- `schema` and `report` remain planned extensions until their backing implementations arrive.
+- PR2 adds `eed schema export` as the first contract-oriented extension.
+- `report` remains planned until summary generation exists.
 
 ### Step 0 sequencing
 
@@ -50,11 +51,19 @@ PR1 addresses repository identity and scaffolding only. PR2 follows by freezing 
 - PR2 freezes enums, models, JSON/YAML contracts, and schema export.
 - PR3 and later consume those contracts to build run storage and stage execution.
 
+### Canonical wire contracts
+
+- The committed contract surface is the pydantic model layer under `src/eedigits/models/`.
+- The committed machine-readable schema surface is the exported JSON Schema set under `src/eedigits/schemas/exported/`.
+- The JSON examples under `tests/fixtures/schema_examples/` are validation fixtures only. They are not the canonical documentation source.
+- Richer runtime-only metadata and alternative summaries are deferred until PR3 or later so downstream stages build on one stable contract surface.
+
 ## Expected Outputs
 
 - A package-installable repository with `pyproject.toml` and `src/eedigits/`.
 - A discoverable architecture doc that anchors Step 0 intent and boundaries.
 - A stable handoff point for PR2 schema work without more naming churn.
+- Exported JSON Schema files under `src/eedigits/schemas/exported/`.
 
 ## Alternatives Considered
 
@@ -90,3 +99,4 @@ PR1 addresses repository identity and scaffolding only. PR2 follows by freezing 
 ## Change Log
 
 - 2026-04-16: Added the Step 0 architecture overview for PR1/PR2 skeleton freeze planning and implementation.
+- 2026-04-16: Updated the document to mark committed models and exported schemas as the canonical PR2 contract surface and to record `eed schema export`.

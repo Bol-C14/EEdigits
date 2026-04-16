@@ -12,4 +12,4 @@ If a design choice is finalized, capture it as an ADR in `../adr/`.
 Current entry points:
 
 - [`step0-overview.md`](step0-overview.md): Step 0 package, CLI, and naming freeze for the repository.
-- [`../../src/eedigits/schemas/exported/`](../../src/eedigits/schemas/exported): generated JSON Schema files for the frozen PR2 data contracts.
+- [`../reference/schema-contracts.md`](../reference/schema-contracts.md): lookup-style reference for schema export and contract artifacts.

@@ -8,3 +8,7 @@ Use this folder for stable reference material:
 - External dependency constraints
 
 Prefer concise, lookup-friendly formatting over long narrative text.
+
+Current entry points:
+
+- [`schema-contracts.md`](schema-contracts.md): `eed schema export`, exported schema files, and contract fixture conventions.

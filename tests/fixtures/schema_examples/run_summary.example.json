@@ -1,0 +1,23 @@
+{
+  "run_id": "run_20260415_211530_uart_tx_6f21ab4e",
+  "design_id": "uart_tx",
+  "status": "succeeded",
+  "completed_stages": [
+    "formal"
+  ],
+  "stage_statuses": {
+    "formal": "succeeded"
+  },
+  "headline_metrics": {
+    "solver_selected": "yices",
+    "chi_norm": 0.41,
+    "formal_status": "ready_to_run"
+  },
+  "final_artifacts": [
+    {
+      "artifact_type": "sby_config",
+      "path": "runs/uart_tx/run_20260415_211530_uart_tx_6f21ab4e/stages/00_formal/artifacts/auto.sby"
+    }
+  ],
+  "human_summary": "Formal preparation completed; auto.sby generated; solver selected: yices."
+}

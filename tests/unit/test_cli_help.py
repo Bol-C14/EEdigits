@@ -35,6 +35,13 @@ class CliHelpTests(unittest.TestCase):
         self.assertIn("Run-level commands.", result.stdout)
         self.assertIn("init", result.stdout)
 
+    def test_schema_help(self) -> None:
+        result = self.run_module("schema", "--help")
+
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Schema export and inspection commands.", result.stdout)
+        self.assertIn("export", result.stdout)
+
     def test_stage_help(self) -> None:
         result = self.run_module("stage", "--help")
 

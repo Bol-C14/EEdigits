@@ -13,6 +13,33 @@ class ImportTests(unittest.TestCase):
 
         self.assertEqual(eedigits.__version__, "0.1.0a0")
 
+    def test_model_import_surface(self) -> None:
+        from eedigits.models import (
+            ArtifactRef,
+            DesignManifest,
+            FailureRecord,
+            RunManifest,
+            RunSummary,
+            StageRequest,
+            StageResult,
+            TaskSpec,
+        )
+
+        self.assertTrue(
+            all(
+                [
+                    ArtifactRef,
+                    DesignManifest,
+                    FailureRecord,
+                    RunManifest,
+                    RunSummary,
+                    StageRequest,
+                    StageResult,
+                    TaskSpec,
+                ]
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

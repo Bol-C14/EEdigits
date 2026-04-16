@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "constraint_files": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Constraint Files",
+      "type": "array"
+    },
+    "design_id": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Design Id",
+      "type": "string"
+    },
+    "harness_files": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Harness Files",
+      "type": "array"
+    },
+    "include_dirs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Include Dirs",
+      "type": "array"
+    },
+    "rtl_files": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rtl Files",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "top_module": {
+      "title": "Top Module",
+      "type": "string"
+    }
+  },
+  "required": [
+    "design_id",
+    "top_module",
+    "rtl_files"
+  ],
+  "title": "DesignManifest",
+  "type": "object"
+}

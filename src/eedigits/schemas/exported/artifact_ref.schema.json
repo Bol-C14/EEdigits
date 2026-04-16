@@ -1,0 +1,50 @@
+{
+  "$defs": {
+    "ArtifactType": {
+      "enum": [
+        "rtl",
+        "harness",
+        "constraint_sdc",
+        "yosys_script",
+        "sby_config",
+        "netlist_gate",
+        "timing_report",
+        "layout_def",
+        "layout_gds",
+        "summary_json",
+        "log_text",
+        "metrics_json"
+      ],
+      "title": "ArtifactType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Id"
+    },
+    "artifact_type": {
+      "$ref": "#/$defs/ArtifactType"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_type",
+    "path"
+  ],
+  "title": "ArtifactRef",
+  "type": "object"
+}

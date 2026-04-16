@@ -1,0 +1,17 @@
+{
+  "design_id": "uart_tx",
+  "top_module": "uart_tx",
+  "rtl_files": [
+    "examples/uart/uart_tx/uart_tx.v"
+  ],
+  "harness_files": [
+    "examples/uart/uart_tx/formal/uart_tx_formal.sv"
+  ],
+  "constraint_files": [],
+  "include_dirs": [],
+  "tags": [
+    "example",
+    "uart",
+    "formal_ready"
+  ]
+}

@@ -1,6 +1,16 @@
-# PRAMANA — Proof-centric RTL Agentic Model for Assurance, Narrative, and Automation
+# EEdigits
 
-**PRAMANA** takes its name from Sanskrit, where it means *measure*, *proof*, or *means of knowledge*. The tool aims to execute the hardware verification lifecycle autonomously — from harness quality assessment through solver selection to failure explanation — as a fully closed-loop agentic system. This repository implements the foundational tier of that vision: autonomous formal verification via three cooperating agents.
+**EEdigits** is the product-level home for unified digital design orchestration. The repository is moving toward a common runtime, shared schemas, and a single CLI that can eventually host formal, synthesis, timing, and physical-design stages.
+
+**PRAMANA** is now the formal-verification pack inside EEdigits rather than the name of the whole repository. The current codebase is still most mature on the formal side, and the existing MGR/PSP flow remains available while the new runtime skeleton is established.
+
+> Official entry point: `eed`
+>
+> New long-lived Python code must go under `src/eedigits/`. Do not add new top-level long-lived script entry points.
+
+## PRAMANA Formal Pack
+
+**PRAMANA** takes its name from Sanskrit, where it means *measure*, *proof*, or *means of knowledge*. Within EEdigits, it covers the proof-centric formal-verification workflow from harness quality assessment through solver selection to failure explanation.
 
 | Agent | Name | Purpose |
 |---|---|---|
@@ -17,14 +27,15 @@
 ## Table of Contents
 
 1. [Prerequisites](#prerequisites)
-2. [Repository Structure](#repository-structure)
-3. [Agent II — Mutation-Guided Refinement (MGR)](#agent-ii--mutation-guided-refinement-mgr)
+2. [Documentation](#documentation)
+3. [Repository Structure](#repository-structure)
+4. [Agent II — Mutation-Guided Refinement (MGR)](#agent-ii--mutation-guided-refinement-mgr)
    - [Concept](#concept)
    - [Step 1: Generate Mutants](#step-1-generate-mutants)
    - [Step 2: Audit Mutants](#step-2-audit-mutants)
    - [Step 3: Interpret Results and Decide](#step-3-interpret-results-and-decide)
    - [Worked Examples](#worked-examples)
-4. [Agent III — Predictive Solver Portfolio (PSP)](#agent-iii--predictive-solver-portfolio-psp)
+5. [Agent III — Predictive Solver Portfolio (PSP)](#agent-iii--predictive-solver-portfolio-psp)
 
 ---
 
@@ -37,7 +48,7 @@ The following tools must be installed and available on `PATH`:
 | `yosys` | RTL synthesis and statistics extraction | [yosys-install.md](yosys-install.md) |
 | `sby` (SymbiYosys) | Formal verification runner | [yosys-install.md](yosys-install.md) |
 | `smtbmc` with Yices / Z3 / Bitwuzla backends | SMT solvers | [z3-install.md](z3-install.md) |
-| Python 3.9+ | Script execution | system package manager |
+| Python 3.11+ | Package install and script execution | system package manager |
 
 Verify availability:
 
@@ -45,6 +56,13 @@ Verify availability:
 yosys --version
 sby --version
 python3 --version
+```
+
+Install the current official CLI scaffold:
+
+```bash
+python -m pip install -e .
+eed --help
 ```
 
 ## Shared container workflow
@@ -73,44 +91,46 @@ The manual PNR smoke workflow is intended for a self-hosted Linux runner. That r
 
 ---
 
+## Documentation
+
+Project-level documentation now lives under [`docs/`](docs/README.md).
+
+- Start at [`docs/README.md`](docs/README.md) for the full documentation map.
+- Agent authoring rules are defined in [`AGENTS.md`](AGENTS.md).
+- Example-specific docs should remain in their local `examples/*` folders.
+
+---
+
 ## Repository Structure
 
-```
-digital-tools/
-│
-├── manage_formal.py          # Agent III: PSP orchestrator (Yosys → metrics → solver → .sby)
-├── extract_stat_json.py      # Helper: extract JSON stats block from a Yosys log
-├── extract_complexity_metrics.py  # Helper: compute D_A, D_M, W, D_R, I_C, CHI_NORM
-├── generate_metrics_table.py # Batch metrics printer/CSV exporter for all designs
-│
+```text
+EEdigits/
+├── pyproject.toml            # Editable package + CLI entry metadata
+├── AGENTS.md                 # Rules for agent-authored documentation
+├── docs/                     # Canonical project-level documentation tree
+│   ├── README.md
+│   ├── architecture/
+│   ├── devlog/
+│   └── ...
+├── src/
+│   └── eedigits/
+│       ├── cli/              # Official CLI entry tree (`eed`)
+│       ├── core/             # Reserved for shared primitives
+│       ├── models/           # Reserved for schema models
+│       ├── reporting/        # Reserved for summary/reporting code
+│       ├── stages/           # Reserved for stage implementations
+│       └── storage/          # Reserved for run storage logic
+├── tests/
+│   └── unit/                 # PR1 import + CLI smoke coverage
+├── manage_formal.py          # Legacy PRAMANA utility: PSP orchestrator
+├── extract_stat_json.py      # Legacy helper: extract JSON stats block from Yosys
+├── extract_complexity_metrics.py  # Legacy helper: compute complexity metrics
+├── generate_metrics_table.py # Legacy helper: batch metrics printer/exporter
 ├── examples/                 # Reference RTL designs and their formal setups
-│   ├── uart/                 # UART (tx + rx + top)
-│   ├── i2c/                  # I2C master
-│   ├── generic_fifo_lfsr/    # Synchronous FIFO with LFSR
-│   │   └── repro_todo2_aw16_d15/active/   # ← canonical FIFO formal files (use these)
-│   ├── sdram/
-│   ├── sha3/
-│   ├── pipelined_fft_256_latest/
-│   ├── vga_lcd_latest/
-│   └── up8_minimal/          # 8-bit microprocessor (special handling required)
-│
-└── mgr/
-    ├── tools/
-    │   ├── mutant_generator.py   # Step 1: generate mutants from a single RTL file
-    │   └── audit_runner.py       # Step 2: run sby per mutant, classify, summarise
-    └── campaigns/                # One subdirectory per design under verification
-        ├── uart_tx/
-        │   ├── baseline/         # Unmodified RTL + baseline harness
-        │   ├── refinement_v1/    # Round 1: harness, .sby, mutants/, runs/
-        │   └── refinement_v2/    # Round 2 (current best)
-        ├── i2c/
-        │   ├── refinement_v1/
-        │   └── refinement_v2/
-        └── generic_fifo_lfsr/
-            ├── refinement_v1/
-            ├── refinement_v2/
-            └── refinement_v3/    # Round 3 (current best, 100 % kill rate)
+└── mgr/                      # Mutation-guided refinement campaigns and tools
 ```
+
+The legacy top-level formal scripts remain supported during Step 0, but new long-lived capabilities should be added under `src/eedigits/` and surfaced through `eed`.
 
 **Campaign round convention:** each `refinement_vN/` directory is immutable once
 created — never overwrite a completed round. Start a new `refinement_v(N+1)/` for
